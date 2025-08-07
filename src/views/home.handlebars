@@ -1,0 +1,41 @@
+<h1>Productos disponibles</h1>
+
+    <a href="/carts/6893f19c8ddf7aecd91f6270">
+  <button style="margin-bottom: 20px;">🛒 Ver carrito</button>
+</a>
+
+
+{{#each products}}
+  <div style="margin-bottom: 20px;">
+    <h3>{{nombre}}</h3>
+    <p><strong>Marca:</strong> {{marca}}</p>
+    <p><strong>Precio:</strong> ${{precio}}</p>
+    <p><strong>Materiales:</strong> {{materiales}}</p>
+    <form action="/carts/6893f19c8ddf7aecd91f6270/products/{{_id}}" method="POST">
+      <input type="number" name="quantity" value="1" min="1" />
+      <button type="submit">Agregar al carrito</button>
+
+
+    </form>
+  </div>
+{{/each}}
+<div>
+  {{#if hasPrevPage}}
+    <a href="/?page={{prevPage}}&limit={{limit}}{{#if sort}}&sort={{sort}}{{/if}}">⬅ Anterior</a>
+  {{/if}}
+
+  <span>Página {{page}}</span>
+
+  {{#if hasNextPage}}
+    <a href="/?page={{nextPage}}&limit={{limit}}{{#if sort}}&sort={{sort}}{{/if}}">Siguiente ➡</a>
+  {{/if}}
+</div>
+
+<br>
+
+<div>
+  <p>Ordenar por precio:</p>
+  <a href="/?sort=asc&limit={{limit}}">⬆ Ascendente</a> |
+  <a href="/?sort=desc&limit={{limit}}">⬇ Descendente</a>
+</div>
+
